@@ -1,0 +1,8 @@
+interface:
+  display_name: "Safe Disk Triage"
+  short_description: "Read-only Windows disk space diagnosis"
+  brand_color: "#256D6A"
+  default_prompt: "Use $safe-disk-triage to inspect why my Windows drive is full and propose a safety-ranked migration or cleanup plan."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,15 @@
+# Reports may contain private local paths and app names.
+reports/
+*.json
+*.html
+
+# Local editor and OS noise.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# PowerShell transient files.
+*.ps1xml
+*.pssc
+*.psrc
