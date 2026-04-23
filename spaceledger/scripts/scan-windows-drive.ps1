@@ -1,6 +1,6 @@
 <# 
 .SYNOPSIS
-Read-only Windows drive space scanner for the safe-disk-triage skill.
+Read-only Windows drive space scanner for the SpaceLedger skill.
 
 .DESCRIPTION
 Collects drive usage, large directories, large files, coarse path tags, and skipped path
@@ -378,7 +378,7 @@ function Convert-ReportToMarkdown {
 
     $builder = New-Object System.Text.StringBuilder
 
-    [void]$builder.AppendLine('# Safe Disk Triage Report')
+    [void]$builder.AppendLine('# SpaceLedger Report')
     [void]$builder.AppendLine()
     [void]$builder.AppendLine("Generated: $($Report.Scan.GeneratedAt)")
     [void]$builder.AppendLine(('Target drive: `{0}`' -f $Report.Scan.DriveRoot))
@@ -495,14 +495,14 @@ if (-not (Test-Path -LiteralPath $outputRoot)) {
     New-Item -Path $outputRoot -ItemType Directory -Force | Out-Null
 }
 
-$jsonPath = Join-Path -Path $outputRoot -ChildPath "safe-disk-triage-$safeDriveName-$timestamp.json"
+$jsonPath = Join-Path -Path $outputRoot -ChildPath "spaceledger-$safeDriveName-$timestamp.json"
 $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $jsonPath -Encoding UTF8
 
 $written = New-Object System.Collections.Generic.List[string]
 $written.Add($jsonPath) | Out-Null
 
 if ($Markdown) {
-    $markdownPath = Join-Path -Path $outputRoot -ChildPath "safe-disk-triage-$safeDriveName-$timestamp.md"
+    $markdownPath = Join-Path -Path $outputRoot -ChildPath "spaceledger-$safeDriveName-$timestamp.md"
     Convert-ReportToMarkdown -Report $report | Set-Content -LiteralPath $markdownPath -Encoding UTF8
     $written.Add($markdownPath) | Out-Null
 }

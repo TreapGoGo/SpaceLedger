@@ -1,6 +1,6 @@
-# Safe Disk Triage Skill
+# SpaceLedger
 
-Safe Disk Triage is a Codex skill for understanding why a Windows drive is full without taking destructive action. It performs read-only disk analysis, classifies large folders and files by risk, and helps produce a migration or cleanup proposal that separates evidence from recommendations.
+SpaceLedger is a Codex skill for understanding why a Windows drive is full without taking destructive action. It performs read-only disk analysis, classifies large folders and files by risk, and helps produce a migration or cleanup proposal that separates evidence from recommendations.
 
 The skill is intentionally conservative: it observes, reports, and explains. It does not delete files, move folders, empty recycle bins, disable hibernation, compact virtual disks, uninstall applications, or change app settings.
 
@@ -15,7 +15,7 @@ The skill is intentionally conservative: it observes, reports, and explains. It 
 ## Repository Layout
 
 ```text
-safe-disk-triage/
+spaceledger/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
@@ -29,7 +29,7 @@ safe-disk-triage/
 ## Example Scanner Usage
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\safe-disk-triage\scripts\scan-windows-drive.ps1 -Drive C: -OutputDirectory .\reports -Markdown -AnonymizePaths
+powershell -ExecutionPolicy Bypass -File .\spaceledger\scripts\scan-windows-drive.ps1 -Drive C: -OutputDirectory .\reports -Markdown -AnonymizePaths
 ```
 
 The scanner writes reports to the selected output directory. The report files may contain local paths and application names, so review them before sharing.

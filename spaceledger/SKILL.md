@@ -1,9 +1,9 @@
 ---
-name: safe-disk-triage
+name: spaceledger
 description: Use when a user wants to understand why a Windows drive is full and receive a safety-ranked migration or cleanup plan. Performs read-only disk analysis, classifies large folders and files by risk, and proposes actions without deleting, moving, or modifying files unless the user explicitly requests a separate follow-up action.
 ---
 
-# Safe Disk Triage
+# SpaceLedger
 
 Help users understand where disk space went and decide what to migrate or clean up safely. The default posture is diagnostic: observe, classify, explain, and propose. Do not modify the filesystem unless the user explicitly asks for a later action outside this triage workflow.
 
