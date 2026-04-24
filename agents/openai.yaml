@@ -1,3 +1,4 @@
+# Optional OpenAI/Codex UI metadata. Generic agents can ignore this file.
 interface:
   display_name: "SpaceLedger"
   short_description: "Read-only Windows disk space diagnosis"

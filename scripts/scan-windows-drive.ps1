@@ -352,18 +352,23 @@ function Add-MarkdownTable {
     [void]$Builder.AppendLine("## $Title")
     [void]$Builder.AppendLine()
 
-    if ($Rows.Count -eq 0) {
+    [object[]]$rowList = @()
+    if ($null -ne $Rows) {
+        $rowList = @($Rows)
+    }
+
+    if ($rowList.Count -eq 0) {
         [void]$Builder.AppendLine("No entries found.")
         [void]$Builder.AppendLine()
         return
     }
 
-    $max = [double](($Rows | Measure-Object -Property SizeGB -Maximum).Maximum)
+    $max = [double](($rowList | Measure-Object -Property SizeGB -Maximum).Maximum)
 
     [void]$Builder.AppendLine('| Size GB | Bar | Type | Tags | Path |')
     [void]$Builder.AppendLine('| ---: | --- | --- | --- | --- |')
 
-    foreach ($row in $Rows) {
+    foreach ($row in $rowList) {
         $bar = New-Bar -Value ([double]$row.SizeGB) -Max $max
         $tags = ($row.Tags -join ', ')
         $path = [string]$row.Path
@@ -484,7 +489,7 @@ $report = [PSCustomObject]@{
     TopRootEntries = $topRootEntries
     FocusAreas = @($focusAreas)
     LargestFiles = $largestFiles
-    SkippedPaths = @($script:SkippedPaths)
+    SkippedPaths = $script:SkippedPaths.ToArray()
 }
 
 $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'

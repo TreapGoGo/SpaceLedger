@@ -3,6 +3,10 @@ reports/
 *.json
 *.html
 
+# ClawHub local install metadata.
+.clawhub/
+.clawdhub/
+
 # Local editor and OS noise.
 .DS_Store
 Thumbs.db

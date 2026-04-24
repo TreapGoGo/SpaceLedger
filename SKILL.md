@@ -1,11 +1,13 @@
 ---
 name: spaceledger
 description: Use when a user wants to understand why a Windows drive is full and receive a safety-ranked migration or cleanup plan. Performs read-only disk analysis, classifies large folders and files by risk, and proposes actions without deleting, moving, or modifying files unless the user explicitly requests a separate follow-up action.
+version: 1.0.0
+metadata: {"openclaw":{"requires":{"anyBins":["pwsh","powershell"]},"os":["windows"],"homepage":"https://github.com/TreapGoGo/SpaceLedger"}}
 ---
 
 # SpaceLedger
 
-Help users understand where disk space went and decide what to migrate or clean up safely. The default posture is diagnostic: observe, classify, explain, and propose. Do not modify the filesystem unless the user explicitly asks for a later action outside this triage workflow.
+Help users understand where disk space went and decide what to migrate or clean up safely. This is a portable agent skill: use the instructions in this file with the bundled `scripts/` and `references/` resources, regardless of the host agent runtime. The default posture is diagnostic: observe, classify, explain, and propose. Do not modify the filesystem unless the user explicitly asks for a later action outside this triage workflow.
 
 ## Non-Negotiable Safety Rules
 

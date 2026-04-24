@@ -1,0 +1,24 @@
+# Scanner reports may contain private local paths and app names.
+reports/
+*.json
+*.html
+
+# ClawHub local install metadata.
+.clawhub/
+.clawdhub/
+
+# VCS, editor, and OS noise.
+.git/
+.github/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Human-only planning notes, not runtime skill context.
+NAMING_BRIEF.md
+
+# PowerShell transient files.
+*.ps1xml
+*.pssc
+*.psrc
